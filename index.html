@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calorie Tracker</h1>
+            <p class="subtitle">Track your daily food intake</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <button class="nav-btn active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </button>
+            <button class="nav-btn" data-page="log-meal">
+                <span class="nav-icon">➕</span>
+                <span class="nav-text">Log Meal</span>
+            </button>
+            <button class="nav-btn" data-page="history">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">History</span>
+            </button>
+            <button class="nav-btn" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </button>
+        </nav>
+
+        <div class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page" id="dashboard-page" data-page="dashboard">
+                <!-- Daily Goal Section -->
+                <section class="goal-section">
+                    <div class="goal-container">
+                        <h2>Daily Goal</h2>
+                        <p class="goal-display">Goal: <span id="goalDisplay">2000</span> calories</p>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="progress-container">
+                        <div class="calories-summary">
+                            <div class="summary-item">
+                                <span class="label">Total</span>
+                                <span class="value" id="totalCalories">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Remaining</span>
+                                <span class="value" id="remainingCalories">2000</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">0% of your daily goal</p>
+                    </div>
+                </section>
+
+                <!-- Foods List Section -->
+                <section class="foods-list-section">
+                    <div class="section-header">
+                        <h2>Today's Meals</h2>
+                        <button id="resetBtn" class="btn btn-danger btn-sm">Reset Day</button>
+                    </div>
+
+                    <!-- Meals by Category -->
+                    <div id="mealsContainer" class="meals-container">
+                        <!-- Breakfast -->
+                        <div class="meal-category" data-meal="breakfast">
+                            <h3 class="meal-title">
+                                <span class="meal-icon">🌅</span> Breakfast
+                                <span class="meal-total" id="breakfastTotal">(0 cal)</span>
+                            </h3>
+                            <div class="foods-list" id="breakfastList">
+                                <p class="empty-message">No foods added</p>
+                            </div>
+                        </div>
+
+                        <!-- Lunch -->
+                        <div class="meal-category" data-meal="lunch">
+                            <h3 class="meal-title">
+                                <span class="meal-icon">🌤️</span> Lunch
+                                <span class="meal-total" id="lunchTotal">(0 cal)</span>
+                            </h3>
+                            <div class="foods-list" id="lunchList">
+                                <p class="empty-message">No foods added</p>
+                            </div>
+                        </div>
+
+                        <!-- Dinner -->
+                        <div class="meal-category" data-meal="dinner">
+                            <h3 class="meal-title">
+                                <span class="meal-icon">🌙</span> Dinner
+                                <span class="meal-total" id="dinnerTotal">(0 cal)</span>
+                            </h3>
+                            <div class="foods-list" id="dinnerList">
+                                <p class="empty-message">No foods added</p>
+                            </div>
+                        </div>
+
+                        <!-- Snacks -->
+                        <div class="meal-category" data-meal="snack">
+                            <h3 class="meal-title">
+                                <span class="meal-icon">🍿</span> Snacks
+                                <span class="meal-total" id="snackTotal">(0 cal)</span>
+                            </h3>
+                            <div class="foods-list" id="snackList">
+                                <p class="empty-message">No foods added</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Log Meal Page -->
+            <div class="page" id="log-meal-page" data-page="log-meal">
+                <section class="add-food-section">
+                    <h2>Log a Meal</h2>
+                    <form id="foodForm" class="food-form">
+                        <div class="form-group">
+                            <label for="foodName">Food Name</label>
+                            <input type="text" id="foodName" placeholder="e.g., Apple, Chicken Breast" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodCalories">Calories</label>
+                            <input type="number" id="foodCalories" min="1" placeholder="e.g., 150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mealType">Meal Type</label>
+                            <select id="mealType" required>
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="snack">Snack</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Add Food</button>
+                    </form>
+                </section>
+
+                <!-- Quick Add Section -->
+                <section class="quick-add-section">
+                    <h2>Quick Add</h2>
+                    <p class="quick-add-subtitle">Add common foods quickly</p>
+                    <div class="quick-add-grid" id="quickAddGrid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- History Page -->
+            <div class="page" id="history-page" data-page="history">
+                <section class="history-section">
+                    <div class="history-header">
+                        <h2>Calorie History</h2>
+                        <select id="historyFilter" class="filter-select">
+                            <option value="all">All Time</option>
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                        </select>
+                    </div>
+
+                    <div class="history-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Average Daily Intake</div>
+                            <div class="stat-value" id="averageCalories">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Total Entries</div>
+                            <div class="stat-value" id="totalEntries">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Highest Day</div>
+                            <div class="stat-value" id="highestDay">0</div>
+                        </div>
+                    </div>
+
+                    <div class="history-list" id="historyList">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings-page" data-page="settings">
+                <section class="settings-section">
+                    <h2>Settings</h2>
+
+                    <!-- Daily Goal Setting -->
+                    <div class="settings-group">
+                        <h3>Daily Calorie Goal</h3>
+                        <div class="setting-item">
+                            <label for="settingsGoalInput">Target Calories Per Day</label>
+                            <div class="goal-input-group">
+                                <input type="number" id="settingsGoalInput" min="1000" max="5000" value="2000" placeholder="Enter daily goal">
+                                <button id="saveGoalBtn" class="btn btn-primary">Save Goal</button>
+                            </div>
+                            <p class="setting-hint">Recommended: 1500-2500 calories per day. Consult a health professional for personalized advice.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Add Foods -->
+                    <div class="settings-group">
+                        <h3>Quick Add Foods</h3>
+                        <div class="setting-item">
+                            <label>Manage your quick add foods</label>
+                            <div class="quick-foods-container" id="quickFoodsContainer">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                            <div class="add-quick-food-form">
+                                <input type="text" id="quickFoodName" placeholder="Food name" class="quick-food-input">
+                                <input type="number" id="quickFoodCalories" placeholder="Calories" min="1" class="quick-food-input">
+                                <button id="addQuickFoodBtn" class="btn btn-primary btn-sm">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-group">
+                        <h3>Data Management</h3>
+                        <div class="setting-item">
+                            <button id="exportDataBtn" class="btn btn-primary">Export Data as JSON</button>
+                            <button id="clearAllBtn" class="btn btn-danger">Clear All Data</button>
+                            <p class="setting-hint">Warning: Clearing data cannot be undone.</p>
+                        </div>
+                    </div>
+
+                    <!-- About -->
+                    <div class="settings-group">
+                        <h3>About</h3>
+                        <div class="about-info">
+                            <p><strong>Calorie Tracker</strong> v1.0</p>
+                            <p>A lightweight calorie tracking application built with vanilla HTML, CSS, and JavaScript.</p>
+                            <p>All data is stored locally in your browser using localStorage.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
